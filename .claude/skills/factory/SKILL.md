@@ -112,6 +112,16 @@ state that never lands in a commit.
   (`AUTH-03: ...`), otherwise `null`.
 - Rewrite the whole file on every change. `worktree` is always an absolute path.
 
+### Terminal title
+
+Each time you write `job.json` with a new `stage` or `round`, also run
+`<skill>/bin/set-title <job-id> "<label>"`, where `<skill>` is this skill's base
+directory. `<label>` is the stage, followed by ` r<round>` once `round` is 1 or
+more: `spec`, `build`, `review r1`, `build r1`, `approve r1`, `needs-human r2`.
+When the job reaches `merged`, run `<skill>/bin/set-title --reset` instead. The
+title becomes `<session name> · <job-id> · <label>`. The script never fails, so
+never retry it or report on it.
+
 ### Prompts
 
 Every agent prompt starts with the job's absolute paths:
