@@ -150,6 +150,10 @@ gets `5102 + 10n`, appended as ` Port: <port>.`
    ```bash
    git worktree add -b factory/<job-id> <worktree> main
    ```
+   Then copy the env files the tests need, which git doesn't check out:
+   `<skill>/bin/copy-env <repo> <worktree>`. It copies `<repo>`'s root
+   `.env.test` and `.env.sandbox`, when they exist and the worktree lacks them,
+   and nothing else. If it fails, stop and tell the user.
    Then, in the worktree, run the setup AGENTS.md gives for a fresh checkout
    (installing dependencies, for example). If any of it fails, stop and tell
    the user.
@@ -286,7 +290,8 @@ The job must be in `needs-human`.
 
 1. Write the note, verbatim, to `factory/jobs/<job-id>/rework-<k>.md`, where `k`
    is the next unused number.
-2. Set `stage: "build"`.
+2. Set `stage: "build"`. Run `<skill>/bin/copy-env <repo> <worktree>` again, so
+   env files added to `<repo>` since the job started reach the worktree.
 3. Spawn a fresh `builder` named `builder-<job-id>` with the prompt
    `<paths> Rework: read rework-<k>.md and address it, then update build.md for round N+1. Port: <port>.`
    (`N` is the job's last round.) A rework run gets a fresh `MAX_RESUMES`.
