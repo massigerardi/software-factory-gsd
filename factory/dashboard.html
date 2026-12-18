@@ -114,12 +114,9 @@
                 0 8px 24px -12px color-mix(in srgb, var(--human) 60%, transparent);
   }
   .card.merged { opacity: .72; }
-  /* Merged jobs are done: name, requirement and a two-line description. */
+  /* Merged jobs are done: name, requirement and a two-line extract. */
   .card.merged .req { margin-left: auto; }
-  .card.merged .feature {
-    margin: 0; color: var(--muted); display: -webkit-box;
-    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .card.merged .feature { margin: 0; color: var(--muted); -webkit-line-clamp: 2; }
   .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
   .num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .card-top .num { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -135,7 +132,11 @@
     font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
     border: 1px solid currentColor; border-radius: 4px; padding: 0 4px;
   }
-  .feature { font-size: 13px; line-height: 1.4; margin: 0 0 6px; }
+  /* Cards show a short extract; the full description is in the tooltip and the drawer. */
+  .feature {
+    font-size: 13px; line-height: 1.4; margin: 0 0 6px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
   .branch {
     font-family: var(--mono); font-size: 11px; color: var(--faint);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -385,7 +386,7 @@ function queuedCard(item) {
   return `
     <div class="card queued">
       ${top ? `<div class="card-top">${top}</div>` : ''}
-      <p class="feature">${esc(item.feature)}</p>
+      <p class="feature" title="${esc(item.feature)}">${esc(item.feature)}</p>
       ${item.after ? `<div class="after">after ${esc(item.after)}</div>` : ''}
     </div>`
 }
@@ -485,7 +486,7 @@ function card(job, past) {
         ${job.requirement ? `<span class="req" title="GSD requirement">${esc(job.requirement)}</span>` : ''}
         ${human ? '<span class="flag">your call</span>' : ''}
       </div>
-      <p class="feature">${esc(job.feature)}</p>
+      <p class="feature" title="${esc(job.feature)}">${esc(job.feature)}</p>
       <div class="branch">${esc(job.branch)}</div>
       ${rows.length ? `<div class="rounds">${rows.join('')}</div>` : ''}
       ${human ? `<div class="hint">/factory approve ${esc(job.id)}<br>/factory rework ${esc(job.id)} …</div>` : ''}
